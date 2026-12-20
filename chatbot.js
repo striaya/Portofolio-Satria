@@ -605,7 +605,7 @@
     @media (max-width: 480px) {
       #tsFab {
         right: 12px;
-        bottom: 48px;
+        bottom: calc(48px + env(safe-area-inset-bottom, 0px));
         padding: 0 16px 0 14px;
       }
       #tsPanel {
@@ -613,10 +613,10 @@
         right: 10px;
         width: auto;
         max-width: none;
-        bottom: 104px;
-        height: 460px;
-        max-height: calc(100vh - 170px);
-        max-height: calc(100dvh - 170px);
+        bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+        height: min(460px, calc(100dvh - 170px - env(safe-area-inset-bottom, 0px)));
+        min-height: 280px;
+        max-height: calc(100dvh - 170px - env(safe-area-inset-bottom, 0px));
       }
     }
   `;
@@ -768,6 +768,7 @@
 
   function openPanel() {
     panel.classList.add('open');
+    window.dispatchEvent(new Event('chatbot:open'));
     fabIcon.className = 'fas fa-times';
     fabText.textContent = 'Tutup';
     fab.setAttribute('aria-label', 'Tutup chat ' + BOT_NAME);
@@ -788,6 +789,7 @@
 
   function closePanel() {
     panel.classList.remove('open');
+    window.dispatchEvent(new Event('chatbot:close'));
     fabIcon.className = 'fas fa-comment-dots';
     fabText.textContent = BOT_NAME;
     fab.setAttribute('aria-label', 'Buka chat ' + BOT_NAME);

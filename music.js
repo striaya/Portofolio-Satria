@@ -50,6 +50,10 @@
       }
       const videoId = new URL(song.youtube).searchParams.get("v");
       if (!videoId) return;
+      if (location.protocol === "file:") {
+        window.open(song.youtube, "_blank");
+        return;
+      }
       audio.pause();
       ytLink.href = song.youtube;
       ytFrame.src = "https://www.youtube.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&playsinline=1&controls=1&rel=0";
@@ -89,6 +93,12 @@
   }
 
   document.getElementById("ytPlayerClose").addEventListener("click", stopYoutube);
+  window.addEventListener("chatbot:open", function () {
+    ytShell.classList.add("chat-open");
+  });
+  window.addEventListener("chatbot:close", function () {
+    ytShell.classList.remove("chat-open");
+  });
 
   audio.addEventListener("play", setIcon);
   audio.addEventListener("pause", setIcon);

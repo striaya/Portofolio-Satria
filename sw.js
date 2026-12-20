@@ -4,7 +4,7 @@
 //    (lebih dari NET_TIMEOUT) atau mati, pakai versi simpanan.
 //  - Library dari CDN (Three.js, Font Awesome, Google Fonts): simpan dan pakai dari simpanan.
 //  - Lagu (mp3 dll.), GitHub API, dan form: tidak disimpan, langsung ke jaringan.
-const VERSION = 'v3'; // ganti versi agar cache lama diperbarui setelah perubahan PWA
+const VERSION = 'v5'; // ganti versi agar cache lama diperbarui setelah perubahan PWA
 const CACHE = 'ksatriyau-' + VERSION;
 const CDN_CACHE = 'ksatriyau-cdn-' + VERSION;
 const NET_TIMEOUT = 4000; // ms
@@ -18,6 +18,7 @@ const PRECACHE = [
   'style.css',
   'manifest.json',
   'songs.js',
+  'music.js',
   'main.js',
   'visualizer.js',
   'ticker.js',
