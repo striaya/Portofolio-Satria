@@ -344,9 +344,10 @@
       z-index: 950;
       display: flex;
       align-items: center;
-      gap: 8px;
       height: 46px;
-      padding: 0 18px 0 16px;
+      width: 46px;
+      justify-content: center;
+      padding: 0;
       border: none;
       border-radius: 100px;
       background: var(--accent, #2d5be3);
@@ -658,7 +659,9 @@
       #tsFab {
         right: 12px;
         bottom: calc(48px + env(safe-area-inset-bottom, 0px));
-        padding: 0 16px 0 14px;
+        width: 46px;
+        height: 46px;
+        padding: 0;
       }
       #tsPanel {
         left: 10px;
@@ -677,9 +680,9 @@
   const root = document.createElement('div');
   root.id = 'tsBot';
   root.innerHTML =
-    '<button id="tsFab" type="button" aria-label="Buka chat ' + BOT_NAME + '">' +
+    '<button id="tsFab" type="button" aria-label="Buka chat ' + BOT_NAME + '" title="Buka chat ' + BOT_NAME + '">' +
     '<span class="ts-ping" id="tsPing"></span>' +
-    '<i class="fas fa-comment-dots" id="tsFabIcon"></i><span id="tsFabText">' + BOT_NAME + '</span>' +
+    '<i class="fas fa-comment-dots" id="tsFabIcon"></i>' +
     '</button>' +
     '<div id="tsPanel" role="dialog" aria-label="' + BOT_NAME + '">' +
     '<div class="ts-head">' +
@@ -698,7 +701,6 @@
 
   const fab = document.getElementById('tsFab');
   const fabIcon = document.getElementById('tsFabIcon');
-  const fabText = document.getElementById('tsFabText');
   const ping = document.getElementById('tsPing');
   const panel = document.getElementById('tsPanel');
   const msgs = document.getElementById('tsMsgs');
@@ -822,8 +824,8 @@
     panel.classList.add('open');
     window.dispatchEvent(new Event('chatbot:open'));
     fabIcon.className = 'fas fa-times';
-    fabText.textContent = 'Tutup';
     fab.setAttribute('aria-label', 'Tutup chat ' + BOT_NAME);
+    fab.title = 'Tutup chat ' + BOT_NAME;
     fab.classList.remove('ts-hide');
     if (ping) ping.style.display = 'none';
 
@@ -843,8 +845,8 @@
     panel.classList.remove('open');
     window.dispatchEvent(new Event('chatbot:close'));
     fabIcon.className = 'fas fa-comment-dots';
-    fabText.textContent = BOT_NAME;
     fab.setAttribute('aria-label', 'Buka chat ' + BOT_NAME);
+    fab.title = 'Buka chat ' + BOT_NAME;
     updateFabVisibility();
   }
 
