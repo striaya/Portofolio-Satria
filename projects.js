@@ -33,6 +33,15 @@
       label: 'Web Application · E-commerce',
       title: 'Ducati',
       img: '/images/ducati.png',
+      gallery: [
+        'images/ducati-gallery/ducati-1.png',
+        'images/ducati-gallery/ducati-2.png',
+        'images/ducati-gallery/ducati-3.png',
+        'images/ducati-gallery/ducati-4.png',
+        'images/ducati-gallery/ducati-5.png',
+        'images/ducati-gallery/ducati-6.png',
+        'images/ducati-gallery/ducati-7.png',
+      ],
       bg: G_BLUE,
       short:
         'Membangun website e-commerce Ducati dengan tampilan yang elegan, modern, dan berkelas. Website dirancang untuk menampilkan lini motor Ducati secara eksklusif dengan desain yang responsif, cepat, dan nyaman diakses di berbagai perangkat.',
@@ -120,43 +129,40 @@
       cat: 'web',
       label: 'Website',
       title: 'Catret',
-      icon: '/images/catret.png',
+      img: 'images/catret.png',
       bg: G_LILAC,
       short:
-        'Website portofolio pribadi dengan latar 3D interaktif, mini game, pemutar musik, statistik GitHub otomatis, dan chatbot. Bisa di-install sebagai aplikasi (PWA).',
+        'Website Catret menampilkan kucing dengan gaya editorial yang tenang dan elegan. Halamannya memakai foto besar, teks yang rapi, serta menu untuk koleksi, cerita, jurnal, dan kontak.',
       about: [
-        'Website portofolio ini dibuat dengan HTML, CSS, dan JavaScript murni tanpa framework, lalu di-deploy lewat Vercel.',
-        'Selain menampilkan profil dan project, website ini punya beberapa fitur interaktif yang dibuat sendiri.',
+        'Catret adalah website bertema kucing dengan tampilan editorial. Halaman utamanya memadukan foto kucing berukuran besar, teks singkat, dan navigasi yang sederhana.',
+        'Desainnya memakai latar gelap dan aksen merah agar konten tetap terlihat jelas dan punya karakter.',
       ],
       features: [
-        'Latar 3D interaktif dengan Three.js yang bereaksi pada kursor dan sentuhan',
-        'Mini game Asteroid Shooter dengan skor tertinggi',
-        'Pemutar musik dengan playlist otomatis dan visualizer',
-        'Statistik GitHub otomatis, termasuk grafik kontribusi',
-        'Chatbot asisten berbasis kata kunci',
-        'Bisa di-install sebagai aplikasi (PWA)',
+        'Halaman utama dengan foto kucing berukuran besar',
+        'Navigasi koleksi, cerita, jurnal, dan kontak',
+        'Tampilan editorial dengan latar gelap dan aksen merah',
       ],
-      stack: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'PWA', 'GitHub API'],
+      stack: ['HTML', 'CSS', 'JavaScript'],
     },
     {
-      cat: 'app',
-      label: 'Web Application · Game',
+      cat: 'web',
+      label: 'Website · E-commerce Fashion',
       title: 'Elegance',
-      icon: 'images/elegance.png',
+      img: 'images/elegance.png',
       bg: G_BLUE,
       short:
-        'Mini game menembak asteroid yang dimainkan langsung di browser, lengkap dengan level, nyawa, dan skor tertinggi.',
+        'Website toko fashion dengan tampilan bersih dan elegan. Pengunjung bisa melihat koleksi terbaru, mengenal toko, lalu masuk atau mendaftar akun.',
       about: [
-        'Asteroid Shooter adalah mini game yang dibuat dengan JavaScript dan HTML5 Canvas, bisa dimainkan langsung di bagian Home website ini.',
-        'Pemain menggerakkan pesawat dan menembak asteroid yang jatuh. Makin tinggi skor, makin tinggi level dan makin cepat asteroidnya.',
+        'Elegance adalah website e-commerce fashion. Halaman berandanya menampilkan koleksi terbaru, pilihan untuk menjelajahi koleksi, serta menu tentang toko dan kontak.',
+        'Tampilan menggunakan warna terang, tipografi serif, dan aksen cokelat untuk memberi kesan rapi dan elegan. Tersedia juga tombol masuk dan daftar.',
       ],
       features: [
-        'Level naik mengikuti skor, asteroid jadi makin cepat',
-        'Tiga nyawa dan efek ledakan partikel',
-        'Kontrol keyboard di laptop dan tombol layar di HP',
-        'Skor tertinggi tersimpan di browser',
+        'Beranda dengan sorotan koleksi terbaru',
+        'Menu Beranda, Koleksi, Tentang, dan Kontak',
+        'Tombol masuk dan daftar akun',
+        'Tata letak yang menonjolkan foto produk',
       ],
-      stack: ['JavaScript', 'HTML5 Canvas', 'CSS'],
+      stack: ['HTML', 'CSS', 'JavaScript'],
     },
     {
       cat: 'app',
@@ -351,6 +357,13 @@
       overflow: hidden;
     }
     #pmOv .pm-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #pmOv .pm-gallery { position: absolute; inset: 0; }
+    #pmOv .pm-gallery img { position: absolute; inset: 0; opacity: 0; transition: opacity .65s ease; }
+    #pmOv .pm-gallery img.active { opacity: 1; }
+    #pmOv .pm-gallery-control { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 50%; color: #fff; background: rgba(0,0,0,.55); cursor: pointer; }
+    #pmOv .pm-gallery-control:hover { background: var(--accent, #2d5be3); }
+    #pmOv .pm-gallery-prev { left: 12px; }
+    #pmOv .pm-gallery-next { right: 12px; }
     #pmOv .pm-img i { font-size: 3.4rem; opacity: 0.55; }
     #pmOv .pm-body { padding: 24px 26px 6px; }
     #pmOv .pm-cat {
@@ -677,6 +690,8 @@
   const elTitle = document.getElementById('pmTitle');
   const elContent = document.getElementById('pmContent');
   const elCount = document.getElementById('pmCount');
+  let galleryTimer = 0;
+  let galleryIndex = 0;
 
   let idx = 0;
   let opener = null;
@@ -695,10 +710,46 @@
   function fillModal(i) {
     const p = PROJECTS[i];
     idx = i;
+    clearInterval(galleryTimer);
+    galleryTimer = 0;
+    galleryIndex = 0;
 
     elImg.innerHTML = '';
     elImg.style.background = p.bg;
-    if (p.img) {
+    if (p.gallery && p.gallery.length) {
+      const track = mk('div', 'pm-gallery');
+      p.gallery.forEach(function (src, n) {
+        const im = document.createElement('img');
+        im.src = src;
+        im.alt = p.title + ' — screenshot ' + (n + 1);
+        im.classList.toggle('active', n === 0);
+        track.appendChild(im);
+      });
+      elImg.appendChild(track);
+      if (p.gallery.length > 1) {
+        const prev = mk('button', 'pm-gallery-control pm-gallery-prev');
+        prev.type = 'button';
+        prev.setAttribute('aria-label', 'Foto sebelumnya');
+        prev.innerHTML = '<i class="fas fa-chevron-left"></i>';
+        const next = mk('button', 'pm-gallery-control pm-gallery-next');
+        next.type = 'button';
+        next.setAttribute('aria-label', 'Foto berikutnya');
+        next.innerHTML = '<i class="fas fa-chevron-right"></i>';
+        elImg.appendChild(prev);
+        elImg.appendChild(next);
+        function showGalleryPhoto(step) {
+          const slides = track.querySelectorAll('img');
+          slides[galleryIndex].classList.remove('active');
+          galleryIndex = (galleryIndex + step + slides.length) % slides.length;
+          slides[galleryIndex].classList.add('active');
+          clearInterval(galleryTimer);
+          galleryTimer = setInterval(function () { showGalleryPhoto(1); }, 4000);
+        }
+        prev.addEventListener('click', function () { showGalleryPhoto(-1); });
+        next.addEventListener('click', function () { showGalleryPhoto(1); });
+        galleryTimer = setInterval(function () { showGalleryPhoto(1); }, 4000);
+      }
+    } else if (p.img) {
       const im = document.createElement('img');
       im.src = p.img;
       im.alt = p.title;
@@ -757,6 +808,8 @@
   }
 
   function closeModal() {
+    clearInterval(galleryTimer);
+    galleryTimer = 0;
     if (!ov.classList.contains('open')) return;
     ov.classList.remove('open');
     ov.setAttribute('aria-hidden', 'true');
