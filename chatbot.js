@@ -38,7 +38,7 @@
     {
       id: 'help',
       kw: ['bantuan', 'help', 'menu', 'bisa tanya apa', 'bisa nanya apa', 'tanya apa', 'fitur', 'topik', 'bisa apa kamu'],
-      a: 'Kamu bisa tanya soal:\n• Siapa Satria dan sekolahnya\n• Skill dan teknologi\n• Project yang pernah dibuat\n• Pengalaman organisasi\n• Jasa pembuatan website\n• Cara menghubungi\n• Mini game dan musik di website ini',
+      a: 'Kamu bisa tanya tentang profil dan skill Satria, project website dan web app, desain UI, pengalaman organisasi, jasa pembuatan website, fitur portofolio, atau cara menghubungi Satria. Coba tanya Project Dimsum Rockie, Website Catret, atau Cara install portofolio.',
     },
     {
       id: 'about',
@@ -90,12 +90,12 @@
     {
       id: 'projects',
       kw: ['project', 'proyek', 'portofolio', 'portfolio', 'karya', 'hasil karya', 'pernah bikin', 'pernah buat', 'bikin apa', 'buat apa', 'website apa'],
-      a: 'Beberapa project Satria:\n• Website e-commerce Ducati (Laravel)\n• Sistem parkir Warung Woenak (Laravel + React)\n• RFID Absensi System (PHP + IoT)\n• Desain UI aplikasi pemesanan makanan di Figma\n• Landing page UMKM Nasi Pecel (React)\n\nTotalnya sekitar 30 project. Mau tahu detail yang mana?',
+      a: 'Di portofolio ini ada web application Ducati dan sistem parkir Warung Woenak, Aplikasi Sertifikasi, website UMKM Nasi Pecel, Catret, dan Elegance, serta UI Design untuk konsep McD, G-Travel, dan Dimsum Rockie. Pilih kategori Website, Web Application, atau UI Design di Projects untuk melihatnya.',
       acts: [
         { t: 'Lihat Project', s: 'projects' },
         { t: 'GitHub', u: 'https://github.com/striaya' },
       ],
-      next: ['Project Ducati', 'RFID Absensi', 'Sistem parkir'],
+      next: ['Project Ducati', 'Project Dimsum Rockie', 'UI Design apa saja?'],
     },
     {
       id: 'ducati',
@@ -111,14 +111,14 @@
     },
     {
       id: 'rfid',
-      kw: ['rfid^4', 'absensi^4', 'absen^3', 'iot^3', 'kartu^2', 'kehadiran^3'],
-      a: 'RFID Absensi System: aplikasi web yang mencatat kehadiran otomatis lewat kartu RFID. Data langsung masuk ke database dan bisa dilihat di dashboard admin lengkap dengan rekap dan laporan. Dibangun dengan PHP, MySQL, dan modul RFID.',
+      kw: ['aplikasi sertifikasi^5', 'sertifikasi^4', 'rfid^4', 'absensi^4', 'absen^3', 'iot^3', 'kartu^2', 'kehadiran^3'],
+      a: 'Aplikasi Sertifikasi adalah web application yang pada deskripsi project ini mencatat kehadiran dengan kartu RFID. Data masuk ke database dan ditampilkan di dashboard admin dengan rekap serta laporan. Teknologi yang tercantum: PHP, MySQL, dan modul RFID.',
       acts: [{ t: 'Lihat Project', s: 'projects' }],
     },
     {
       id: 'figma',
       kw: ['figma^4', 'ui^3', 'ux^3', 'desain^3', 'design^3', 'mcd^4', 'mcdonald^4', 'mcdonalds^4', 'pemesanan makanan^4', 'food ordering^4'],
-      a: 'Satria juga membuat desain UI di Figma, misalnya konsep aplikasi pemesanan makanan bertema McDonald\'s: halaman menu, detail produk, keranjang, dan checkout dengan tampilan modern dan mudah dipakai.',
+      a: 'Satria membuat beberapa UI Design di Figma. Salah satunya konsep aplikasi pemesanan makanan McDonald\'s dengan halaman menu, detail produk, keranjang, dan checkout. Ada juga rancangan website G-Travel dan Dimsum Rockie.',
       acts: [{ t: 'Lihat Project', s: 'projects' }],
     },
     {
@@ -126,6 +126,58 @@
       kw: ['pecel^4', 'nasi pecel^4', 'umkm^4', 'landing page^3', 'landing^3'],
       a: 'Landing page UMKM Nasi Pecel: website untuk usaha UMKM yang responsif, ramah SEO, dan dilengkapi katalog produk. Dibangun dengan React dan JavaScript.',
       acts: [{ t: 'Lihat Project', s: 'projects' }],
+    },
+    {
+      id: 'catret',
+      kw: ['catret^5', 'website kucing^4', 'web kucing^4', 'portal kucing^3', 'koleksi kucing^3'],
+      a: 'Catret adalah website bertema kucing dengan gaya editorial. Tampilannya memakai foto kucing besar, teks singkat, dan menu Collection, Story, Journal, serta Contact. Klik kartu Catret di Projects untuk melihat screenshot dan detailnya.',
+      acts: [{ t: 'Lihat Catret di Projects', s: 'projects' }],
+      next: ['Website Elegance', 'Project apa saja?'],
+    },
+    {
+      id: 'elegance',
+      kw: ['elegance^5', 'fashion^3', 'baju^3', 'pakaian^3', 'toko fashion^4', 'ecommerce fashion^4', 'koleksi fashion^3'],
+      a: 'Elegance adalah rancangan website e-commerce fashion. Berandanya menampilkan koleksi terbaru, foto produk, menu Beranda, Koleksi, Tentang, Kontak, serta tombol Masuk dan Daftar.',
+      acts: [{ t: 'Lihat Elegance di Projects', s: 'projects' }],
+      next: ['Project Dimsum Rockie', 'Website Catret'],
+    },
+    {
+      id: 'gtravel',
+      kw: ['g travel^5', 'gtravel^5', 'phone extension^4', 'nomor ekstensi^4', 'ekstensi telepon^4', 'extension portal^4'],
+      a: 'G-Travel Phone Extension Portal adalah konsep UI website internal untuk mencari nomor ekstensi karyawan. Desainnya mencakup daftar nomor dengan pencarian dan filter, login admin, serta dashboard untuk mengelola data ekstensi.',
+      acts: [{ t: 'Lihat UI Design', s: 'projects' }],
+    },
+    {
+      id: 'dimsum',
+      kw: ['dimsum rockie^5', 'dimsum^4', 'rockie^4', 'cod^3', 'qris^3', 'pesan dimsum^4'],
+      a: 'Dimsum Rockie adalah konsep UI website pemesanan untuk UMKM. Alurnya menampilkan menu dan harga, keranjang, data pemesan, pilihan pembayaran COD atau QRIS, lalu konfirmasi pesanan.',
+      acts: [{ t: 'Lihat UI Design', s: 'projects' }],
+      next: ['UI Design apa saja?', 'Landing page Nasi Pecel'],
+    },
+    {
+      id: 'uidesigns',
+      kw: ['ui design apa saja^5', 'desain ui^4', 'desain figma^3', 'ui ux^3', 'desain website^3', 'tampilan aplikasi^3', 'figma project^3'],
+      a: 'Ada tiga project UI Design: konsep aplikasi pemesanan makanan McD, G-Travel Phone Extension Portal, dan website pemesanan Dimsum Rockie. Ketiganya menampilkan rancangan layar dan alur penggunaan.',
+      acts: [{ t: 'Lihat kategori UI Design', s: 'projects' }],
+      next: ['Project G-Travel', 'Project Dimsum Rockie'],
+    },
+    {
+      id: 'categories',
+      kw: ['kategori project^4', 'jenis project^4', 'filter project^4', 'web application^3', 'web app^3', 'website atau aplikasi^3'],
+      a: 'Project dibagi menjadi tiga kategori: Website, Web Application, dan UI Design. Kamu bisa memilih tombol filter di bagian Projects untuk menampilkan kategori yang ingin dilihat.',
+      acts: [{ t: 'Buka Projects', s: 'projects' }],
+    },
+    {
+      id: 'install',
+      kw: ['install^4', 'instal^4', 'pasang^3', 'pasang aplikasi^4', 'pwa^4', 'tambah ke layar utama^4', 'install portofolio^4'],
+      a: 'Portofolio ini mendukung pemasangan sebagai PWA. Buka versi situs HTTPS di browser yang mendukung, lalu pilih Install App dari tombol situs atau menu browser. Di iPhone, buka lewat Safari, tekan Bagikan, lalu pilih Tambah ke Layar Utama. File HTML yang dibuka langsung dari komputer tidak bisa dipasang sebagai PWA.',
+      next: ['Fitur apa saja di website?', 'Musik di website'],
+    },
+    {
+      id: 'projectdetail',
+      kw: ['detail project^4', 'foto project^3', 'gambar project^3', 'galeri project^3', 'lihat screenshot^3'],
+      a: 'Untuk melihat detail dan screenshot project, buka bagian Projects lalu klik kartu project yang kamu mau. Beberapa project punya galeri foto yang berganti otomatis dan bisa digeser dengan tombol panah.',
+      acts: [{ t: 'Buka Projects', s: 'projects' }],
     },
     {
       id: 'experience',
@@ -191,7 +243,7 @@
     {
       id: 'music',
       kw: ['musik', 'lagu', 'music', 'song', 'player', 'putar', 'volume', 'playlist'],
-      a: 'Pemutar musik ada di bagian atas halaman, tepat di bawah navbar. Kamu bisa play atau pause dan ganti lagu dengan tombol sebelumnya atau berikutnya. Di sebelahnya ada visualizer kecil yang bergerak mengikuti lagu.',
+      a: 'Pemutar musik ada di bawah navbar. Gunakan tombol sebelumnya atau berikutnya untuk memilih lagu. Lagu MP3 lokal diputar di halaman; lagu yang memakai tautan resmi YouTube dibuka lewat player YouTube atau halaman YouTube, tergantung cara situs dibuka.',
     },
     {
       id: 'site',
@@ -201,10 +253,10 @@
     },
   ];
 
-  const DEFAULT_CHIPS = ['Siapa Satria?', 'Skill apa saja?', 'Project apa saja?', 'Bisa bikin website?', 'Cara menghubungi'];
+  const DEFAULT_CHIPS = ['Project apa saja?', 'UI Design apa saja?', 'Website Catret', 'Cara install portofolio', 'Cara menghubungi'];
 
   const FALLBACK = {
-    a: 'Hmm, aku belum paham pertanyaan itu. Aku cuma asisten otomatis, jadi baru bisa menjawab seputar Satria, skill, project, pengalaman, jasa website, dan cara menghubungi. Kalau mau tanya langsung ke Satria, kirim saja pesan lewat WhatsApp atau form kontak.',
+    a: 'Aku belum menemukan jawaban yang pas. Aku bisa bantu soal profil, skill, project, UI Design, pengalaman, fitur website, dan kontak Satria. Coba sebut nama project-nya, misalnya Ducati, Catret, Elegance, G-Travel, atau Dimsum Rockie.',
     acts: [
       { t: 'Chat WhatsApp', u: WA_LINK },
       { t: 'Form Kontak', s: 'contact' },
