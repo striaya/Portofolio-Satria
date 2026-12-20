@@ -1,14 +1,31 @@
 // Mendaftarkan service worker dan menampilkan tombol "Install App".
 (function () {
-  // ---------- service worker (hanya jalan di https atau localhost, bukan file://) ----------
+  // ---------- cek syarat dasar ----------
   const secure =
     location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-  if ('serviceWorker' in navigator && secure) {
+
+  if (!secure) {
+    console.warn(
+      '[pwa] Halaman dibuka lewat "' + location.protocol + '//". PWA hanya jalan di https:// (Vercel) atau localhost (Live Server). ' +
+        'Buka versi Vercel-mu untuk mengetes fitur install.'
+    );
+    return;
+  }
+
+  // ---------- service worker ----------
+  if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function (e) {
-        console.warn('[pwa] service worker gagal didaftarkan:', e);
-      });
+      navigator.serviceWorker
+        .register('sw.js')
+        .then(function (reg) {
+          console.log('[pwa] service worker terdaftar, scope:', reg.scope);
+        })
+        .catch(function (e) {
+          console.warn('[pwa] service worker gagal didaftarkan (cek apakah sw.js ada di folder yang sama dengan index.html):', e);
+        });
     });
+  } else {
+    console.warn('[pwa] browser ini tidak mendukung service worker.');
   }
 
   // ---------- tombol install ----------
@@ -17,12 +34,15 @@
 
   const standalone =
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-  if (standalone) return; // sudah dibuka sebagai aplikasi, tidak perlu tombol
+  if (standalone) {
+    console.log('[pwa] sudah dibuka sebagai aplikasi, tombol install tidak ditampilkan.');
+    return;
+  }
 
   function dismissedRecently() {
     try {
       const t = parseInt(localStorage.getItem(DISMISS_KEY), 10);
-      return t && Date.now() - t < DISMISS_DAYS * 86400000;
+      return !!t && Date.now() - t < DISMISS_DAYS * 86400000;
     } catch (e) {
       return false;
     }
@@ -32,10 +52,17 @@
       localStorage.setItem(DISMISS_KEY, String(Date.now()));
     } catch (e) {}
   }
-  if (dismissedRecently()) return;
+  if (dismissedRecently()) {
+    console.log(
+      '[pwa] tombol disembunyikan karena kamu menutupnya dalam ' + DISMISS_DAYS + ' hari terakhir. ' +
+        "Untuk memunculkannya lagi, jalankan di Console: localStorage.removeItem('pwa_dismissed') lalu refresh."
+    );
+    return;
+  }
 
   const ua = navigator.userAgent || '';
   const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isMobile = isIOS || /android|mobile/i.test(ua) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
   const style = document.createElement('style');
   style.textContent = `
@@ -122,18 +149,21 @@
   const bar = document.createElement('div');
   bar.id = 'pwaBar';
   bar.innerHTML =
-    '<button id="pwaInstall" type="button"><i class="fas fa-download"></i>Install App</button>' +
+    '<button id="pwaInstall" type="button"><i class="fas fa-download"></i><span id="pwaLabel">Install App</span></button>' +
     '<button id="pwaX" type="button" aria-label="Tutup"><i class="fas fa-times"></i></button>';
   document.body.appendChild(bar);
 
   const tip = document.createElement('div');
   tip.id = 'pwaTip';
-  tip.innerHTML =
-    '<b>Cara pasang di iPhone:</b><br>1. Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas) di Safari.<br>' +
-    '2. Pilih <b>Tambah ke Layar Utama</b>.<br>3. Ketuk <b>Tambah</b>.';
   document.body.appendChild(tip);
 
+  const label = document.getElementById('pwaLabel');
   let deferred = null;
+  let manualMode = false;
+
+  function setTip(html) {
+    tip.innerHTML = html;
+  }
 
   function show() {
     bar.classList.add('show');
@@ -151,7 +181,7 @@
         hide();
         if (choice && choice.outcome !== 'accepted') rememberDismiss();
       });
-    } else if (isIOS) {
+    } else {
       tip.classList.toggle('show');
     }
   });
@@ -161,10 +191,13 @@
     hide();
   });
 
-  // Android/Chrome: tombol muncul hanya kalau website memang bisa di-install
+  // Android atau Chrome desktop: browser mengirim event ini kalau websitenya memang bisa di-install
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferred = e;
+    manualMode = false;
+    label.textContent = 'Install App';
+    console.log('[pwa] browser menyatakan website ini bisa di-install, tombol ditampilkan.');
     show();
   });
 
@@ -172,10 +205,44 @@
     deferred = null;
     hide();
     rememberDismiss();
+    console.log('[pwa] aplikasi berhasil di-install.');
   });
 
-  // iPhone tidak punya beforeinstallprompt, jadi tampilkan petunjuk setelah beberapa detik
-  if (isIOS) setTimeout(show, 4000);
+  if (isIOS) {
+    // iPhone tidak punya event install, jadi tampilkan petunjuk manual
+    label.textContent = 'Install App';
+    setTip(
+      '<b>Cara pasang di iPhone:</b><br>1. Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas) di Safari.<br>' +
+        '2. Pilih <b>Tambah ke Layar Utama</b>.<br>3. Ketuk <b>Tambah</b>.'
+    );
+    setTimeout(show, 4000);
+  } else if (isMobile) {
+    // Android: kalau browser belum menawarkan install otomatis, tampilkan petunjuk manual
+    setTimeout(function () {
+      if (deferred) return;
+      manualMode = true;
+      label.textContent = 'Cara install';
+      setTip(
+        '<b>Cara pasang di Android:</b><br>1. Ketuk menu <b>⋮</b> di pojok kanan atas Chrome.<br>' +
+          '2. Pilih <b>Install app</b> atau <b>Tambahkan ke layar utama</b>.<br>3. Ketuk <b>Install</b>.'
+      );
+      console.log(
+        '[pwa] browser belum menawarkan install otomatis, jadi petunjuk manual ditampilkan. ' +
+          'Cek F12 > Application > Manifest > Installability untuk melihat apa yang kurang (biasanya ikon 192 atau 512).'
+      );
+      show();
+    }, 8000);
+  } else {
+    // laptop: tidak ada tombol cadangan. Kalau 10 detik tidak ada event, beri tahu penyebabnya di Console
+    setTimeout(function () {
+      if (!deferred) {
+        console.log(
+          '[pwa] Chrome belum menawarkan install. Buka F12 > Application > Manifest > Installability untuk melihat apa yang kurang. ' +
+            'Kalau sudah pernah di-install atau memakai incognito, tombol memang tidak muncul.'
+        );
+      }
+    }, 10000);
+  }
 
   // di HP, sembunyikan tombol saat mini game terlihat supaya tidak menutup tombol kontrol game
   const gameBox = document.querySelector('.gbox');
