@@ -80,6 +80,14 @@
       label: 'Web Application · IoT',
       title: 'Aplikasi Sertifikasi',
       img: '/images/apksertifikasi.png',
+      gallery: [
+        'images/sertifikasi-gallery/sertifikasi-1.png',
+        'images/sertifikasi-gallery/sertifikasi-2.png',
+        'images/sertifikasi-gallery/sertifikasi-3.png',
+        'images/sertifikasi-gallery/sertifikasi-4.png',
+        'images/sertifikasi-gallery/sertifikasi-5.png',
+        'images/sertifikasi-gallery/sertifikasi-6.png',
+      ],
       bg: G_CREAM,
       short:
         'Web application untuk mencatat kehadiran secara otomatis menggunakan kartu RFID. Data absensi langsung tersimpan ke database dan dapat dilihat melalui dashboard admin lengkap dengan rekap kehadiran dan laporan.',
