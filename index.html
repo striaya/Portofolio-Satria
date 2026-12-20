@@ -843,7 +843,20 @@
       <button onclick="nextSong()" id="nextBtn" title="Lagu berikutnya">
         <i class="fas fa-forward"></i>
       </button>
-      <span id="songTitle">-</span>
+      <a id="songTitle" href="#" target="_blank" rel="noopener noreferrer">-</a>
+    </div>
+    <div id="ytPlayerShell" hidden>
+      <button id="ytPlayerClose" type="button" aria-label="Tutup pemutar YouTube">
+        <i class="fas fa-times"></i>
+      </button>
+      <a id="ytPlayerLink" href="#" target="_blank" rel="noopener noreferrer">Buka lagu di YouTube</a>
+      <iframe
+        id="ytPlayerFrame"
+        title="Pemutar lagu YouTube"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
     </div>
 
     <!-- <button id="thrBtn" onclick="openTHR()">

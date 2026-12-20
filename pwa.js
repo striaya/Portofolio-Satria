@@ -29,34 +29,10 @@
   }
 
   // ---------- tombol install ----------
-  const DISMISS_KEY = 'pwa_dismissed';
-  const DISMISS_DAYS = 7;
-
   const standalone =
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   if (standalone) {
     console.log('[pwa] sudah dibuka sebagai aplikasi, tombol install tidak ditampilkan.');
-    return;
-  }
-
-  function dismissedRecently() {
-    try {
-      const t = parseInt(localStorage.getItem(DISMISS_KEY), 10);
-      return !!t && Date.now() - t < DISMISS_DAYS * 86400000;
-    } catch (e) {
-      return false;
-    }
-  }
-  function rememberDismiss() {
-    try {
-      localStorage.setItem(DISMISS_KEY, String(Date.now()));
-    } catch (e) {}
-  }
-  if (dismissedRecently()) {
-    console.log(
-      '[pwa] tombol disembunyikan karena kamu menutupnya dalam ' + DISMISS_DAYS + ' hari terakhir. ' +
-        "Untuk memunculkannya lagi, jalankan di Console: localStorage.removeItem('pwa_dismissed') lalu refresh."
-    );
     return;
   }
 
@@ -159,7 +135,6 @@
 
   const label = document.getElementById('pwaLabel');
   let deferred = null;
-  let manualMode = false;
 
   function setTip(html) {
     tip.innerHTML = html;
@@ -178,8 +153,7 @@
       deferred.prompt();
       deferred.userChoice.then(function (choice) {
         deferred = null;
-        hide();
-        if (choice && choice.outcome !== 'accepted') rememberDismiss();
+        if (choice && choice.outcome === 'accepted') hide();
       });
     } else {
       tip.classList.toggle('show');
@@ -187,7 +161,6 @@
   });
 
   document.getElementById('pwaX').addEventListener('click', function () {
-    rememberDismiss();
     hide();
   });
 
@@ -195,7 +168,6 @@
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferred = e;
-    manualMode = false;
     label.textContent = 'Install App';
     console.log('[pwa] browser menyatakan website ini bisa di-install, tombol ditampilkan.');
     show();
@@ -204,7 +176,6 @@
   window.addEventListener('appinstalled', function () {
     deferred = null;
     hide();
-    rememberDismiss();
     console.log('[pwa] aplikasi berhasil di-install.');
   });
 
@@ -216,44 +187,23 @@
         '2. Pilih <b>Tambah ke Layar Utama</b>.<br>3. Ketuk <b>Tambah</b>.'
     );
     setTimeout(show, 4000);
-  } else if (isMobile) {
-    // Android: kalau browser belum menawarkan install otomatis, tampilkan petunjuk manual
+  } else {
+    // Tampilkan bantuan setelah event install otomatis sempat dikirim browser.
     setTimeout(function () {
       if (deferred) return;
-      manualMode = true;
       label.textContent = 'Cara install';
-      setTip(
-        '<b>Cara pasang di Android:</b><br>1. Ketuk menu <b>⋮</b> di pojok kanan atas Chrome.<br>' +
-          '2. Pilih <b>Install app</b> atau <b>Tambahkan ke layar utama</b>.<br>3. Ketuk <b>Install</b>.'
-      );
-      console.log(
-        '[pwa] browser belum menawarkan install otomatis, jadi petunjuk manual ditampilkan. ' +
-          'Cek F12 > Application > Manifest > Installability untuk melihat apa yang kurang (biasanya ikon 192 atau 512).'
-      );
-      show();
-    }, 8000);
-  } else {
-    // laptop: tidak ada tombol cadangan. Kalau 10 detik tidak ada event, beri tahu penyebabnya di Console
-    setTimeout(function () {
-      if (!deferred) {
-        console.log(
-          '[pwa] Chrome belum menawarkan install. Buka F12 > Application > Manifest > Installability untuk melihat apa yang kurang. ' +
-            'Kalau sudah pernah di-install atau memakai incognito, tombol memang tidak muncul.'
+      if (isMobile) {
+        setTip(
+          '<b>Cara pasang di Android:</b><br>1. Buka menu <b>⋮</b> di Chrome.<br>' +
+            '2. Pilih <b>Install app</b> atau <b>Tambahkan ke layar utama</b>.<br>3. Ketuk <b>Install</b>.'
+        );
+      } else {
+        setTip(
+          '<b>Cara install di komputer:</b><br>Buka menu browser Chrome atau Edge, lalu pilih <b>Install aplikasi</b> atau <b>Install this site as an app</b>. ' +
+            'Kalau opsi itu belum ada, coba buka website lewat Chrome atau Edge dan tunggu sebentar.'
         );
       }
-    }, 10000);
-  }
-
-  // di HP, sembunyikan tombol saat mini game terlihat supaya tidak menutup tombol kontrol game
-  const gameBox = document.querySelector('.gbox');
-  if (gameBox && 'IntersectionObserver' in window) {
-    new IntersectionObserver(
-      function (entries) {
-        const hideIt = entries[0].isIntersecting && window.innerWidth <= 600;
-        bar.classList.toggle('pwa-hide', hideIt);
-        if (hideIt) tip.classList.remove('show');
-      },
-      { threshold: 0.05 }
-    ).observe(gameBox);
+      show();
+    }, 6000);
   }
 })();
