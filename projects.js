@@ -121,6 +121,45 @@
       stack: ['Figma', 'UI/UX Design'],
     },
     {
+      cat: 'design',
+      label: 'UI Design · Website',
+      title: 'G-Travel — Phone Extension Portal',
+      img: 'images/ui-design/gtravel-phone-extension.png',
+      bg: G_BLUE,
+      short:
+        'Desain portal internal G-Travel untuk mencari nomor ekstensi karyawan. Ada halaman daftar nomor, login admin, dan dashboard untuk mengelola data.',
+      about: [
+        'Rancangan website internal G-Travel yang membantu tim mencari nomor ekstensi dan informasi departemen dengan cepat.',
+        'Bagian admin mencakup halaman login dan dashboard untuk melihat, menambah, mengubah, serta menghapus data ekstensi.',
+      ],
+      features: [
+        'Daftar nomor ekstensi dengan pencarian dan filter',
+        'Halaman login admin',
+        'Dashboard admin untuk mengelola data ekstensi',
+      ],
+      stack: ['Figma', 'UI/UX Design'],
+    },
+    {
+      cat: 'design',
+      label: 'UI Design · Website UMKM',
+      title: 'Dimsum Rockie — Pemesanan Online',
+      img: 'images/ui-design/dimsum-rockie-ordering.png',
+      bg: G_GREEN,
+      short:
+        'Desain website pemesanan Dimsum Rockie. Pelanggan bisa melihat menu, mengisi detail pesanan, lalu memilih pembayaran COD atau QRIS.',
+      about: [
+        'Rancangan website untuk membantu pelanggan Dimsum Rockie melihat pilihan menu dan membuat pesanan secara online.',
+        'Alurnya mencakup keranjang, data pemesan dan pengiriman, pilihan COD atau QRIS, hingga konfirmasi pesanan.',
+      ],
+      features: [
+        'Daftar menu dengan foto dan harga',
+        'Keranjang dan formulir data pemesan',
+        'Pilihan pembayaran COD atau QRIS',
+        'Halaman konfirmasi pesanan',
+      ],
+      stack: ['Figma', 'UI/UX Design'],
+    },
+    {
       cat: 'web',
       label: 'Landing Page',
       title: 'UMKM Nasi Pecel',
@@ -171,57 +210,6 @@
         'Tata letak yang menonjolkan foto produk',
       ],
       stack: ['HTML', 'CSS', 'JavaScript'],
-    },
-    {
-      cat: 'app',
-      label: 'Web Application · Game',
-      title: 'Game Ular',
-      icon: 'fa-gamepad',
-      bg: G_GREEN,
-      short: 'Game ular klasik yang dibuat dengan JavaScript.',
-      about: ['Game ular klasik yang dibuat dengan JavaScript. Kode lengkapnya ada di GitHub.'],
-      features: [],
-      stack: ['JavaScript'],
-      repo: 'https://github.com/striaya/GameUlar-JavaScript',
-    },
-    {
-      cat: 'app',
-      label: 'Web Application · Uji Kompetensi',
-      title: 'Aplikasi Pengelolaan Data Peserta Sertifikasi',
-      icon: 'fa-id-card',
-      bg: G_CREAM,
-      short:
-        'Aplikasi web untuk mengelola data peserta sertifikasi, dibuat sebagai bagian dari uji kompetensi Junior Web Developer. API dan tampilan Blade dalam satu project Laravel.',
-      about: [
-        'Aplikasi web untuk mengelola data peserta sertifikasi, dibuat sebagai bagian dari uji kompetensi Junior Web Developer. Backend API dan tampilan Blade dikerjakan dalam satu project Laravel.',
-        'Tampilannya dibuat putih, elegan, dan simpel. Data diisi langsung lewat aplikasi, dan seeder hanya membuat akun admin.',
-      ],
-      features: [
-        'API Laravel (route dan controller) yang sudah diuji di Postman',
-        'Frontend Blade dengan tampilan putih, elegan, dan simpel',
-        'Tanpa data dummy, data diisi lewat aplikasi',
-        'Database MySQL',
-      ],
-      stack: ['Laravel', 'Blade', 'PHP', 'MySQL', 'REST API'],
-      repo: 'https://github.com/striaya/ApkSertifikasi-Blade',
-    },
-    {
-      cat: 'app',
-      label: 'Web Application · Chatbot',
-      title: 'Chatbot Tanya Satria',
-      icon: 'fa-comment-dots',
-      bg: G_LILAC,
-      short:
-        'Asisten otomatis di website ini yang menjawab pertanyaan seputar skill, project, pengalaman, dan kontak, tanpa AI dan tanpa API key.',
-      about: [
-        'Chatbot ini berjalan sepenuhnya di browser. Ia mencocokkan kata kunci pertanyaan pengunjung dengan jawaban yang sudah disiapkan, jadi jawabannya selalu akurat dan tidak membutuhkan biaya server.',
-      ],
-      features: [
-        'Toleran terhadap typo kecil',
-        'Tombol pertanyaan cepat dan tombol menuju bagian website',
-        'Berjalan tanpa server dan tanpa API key',
-      ],
-      stack: ['JavaScript', 'CSS'],
     },
   ];
 
