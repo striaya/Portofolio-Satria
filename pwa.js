@@ -34,38 +34,44 @@
     #pwaWrap {
       position: fixed;
       z-index: 980;
-      top: calc(var(--nav-h, 64px) + 52px);
-      left: 50%;
-      transform: translateX(-50%);
+      top: var(--nav-h, 64px);
+      right: 24px;
+      height: 48px;
+      display: flex;
+      align-items: center;
       font-family: var(--ff, 'Plus Jakarta Sans', sans-serif);
     }
     #pwaToggle {
       display: grid;
       place-items: center;
       width: 34px;
-      height: 28px;
-      margin: auto;
+      height: 34px;
       border: 1px solid var(--border, #e8e4dc);
-      border-radius: 0 0 9px 9px;
+      border-radius: 10px;
       background: var(--surface, #fff);
-      color: var(--accent, #2d5be3);
-      box-shadow: 0 4px 12px rgba(0,0,0,.08);
+      color: var(--text2, #6b6560);
+      box-shadow: 0 2px 8px rgba(26,24,20,.05);
       cursor: pointer;
+      transition: color .2s, border-color .2s, background .2s;
+    }
+    #pwaToggle:hover, #pwaWrap.open #pwaToggle {
+      color: var(--accent, #2d5be3);
+      border-color: var(--border2, #d4cfc5);
+      background: var(--bg, #f7f6f3);
     }
     #pwaToggle i { transition: transform .2s ease; }
     #pwaWrap.open #pwaToggle i { transform: rotate(180deg); }
     #pwaMenu {
       display: none;
       position: absolute;
-      top: calc(100% + 7px);
-      left: 50%;
-      width: 220px;
-      padding: 6px;
-      transform: translateX(-50%);
+      top: calc(100% + 2px);
+      right: 0;
+      width: 208px;
+      padding: 5px;
       border: 1px solid var(--border, #e8e4dc);
-      border-radius: 12px;
+      border-radius: 10px;
       background: var(--surface, #fff);
-      box-shadow: 0 12px 32px rgba(0,0,0,.14);
+      box-shadow: 0 8px 24px rgba(26,24,20,.1);
     }
     #pwaWrap.open #pwaMenu { display: block; }
     #pwaMenu button {
@@ -73,12 +79,12 @@
       align-items: center;
       gap: 10px;
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px;
       border: 0;
-      border-radius: 8px;
+      border-radius: 7px;
       background: transparent;
       color: var(--text, #1a1814);
-      font: 500 .78rem var(--ff, 'Plus Jakarta Sans', sans-serif);
+      font: 500 .76rem var(--ff, 'Plus Jakarta Sans', sans-serif);
       text-align: left;
       cursor: pointer;
     }
@@ -96,7 +102,7 @@
     #pwaTip.show { display: block; }
     #pwaTip b { color: var(--text, #1a1814); }
     @media (max-width: 600px) {
-      #pwaWrap { top: calc(var(--nav-h, 64px) + 50px); }
+      #pwaWrap { right: 12px; }
     }
   `;
   document.head.appendChild(style);
