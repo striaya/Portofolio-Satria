@@ -102,7 +102,13 @@
     #pwaTip.show { display: block; }
     #pwaTip b { color: var(--text, #1a1814); }
     @media (max-width: 600px) {
-      #pwaWrap { right: 12px; }
+      #pwaWrap {
+        top: calc(var(--nav-h, 64px) + 54px);
+        right: 12px;
+        left: auto;
+        height: auto;
+      }
+      #pwaMenu { top: calc(100% + 6px); }
     }
   `;
   document.head.appendChild(style);
